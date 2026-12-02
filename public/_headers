@@ -1,0 +1,20 @@
+# Cloudflare Pages : en-têtes HTTP (ignoré par les autres hébergeurs)
+
+# Sécurité, sur toutes les pages
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  X-Frame-Options: SAMEORIGIN
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), interest-cohort=()
+
+# JS, CSS et polices : noms de fichiers versionnés à chaque build → cache d'un an
+/_nuxt/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# Images optimisées (WebP) pré-générées : l'URL change si l'image change
+/_ipx/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# Images d'origine (visionneuse, partage) : cache d'un mois
+/images/*
+  Cache-Control: public, max-age=2592000
