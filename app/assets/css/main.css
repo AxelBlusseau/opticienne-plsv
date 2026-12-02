@@ -1,0 +1,321 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Outfit", ui-sans-serif, system-ui, sans-serif;
+
+  /* Couleurs du salon : bleu, blanc, noir. Corail en touche rare. */
+  --color-bleu: #2337c6;
+  --color-bleu-fonce: #1a2a9c;
+  --color-bleu-pale: #e9ecfa;
+  --color-bleu-clair: #c7d0f8;
+  --color-noir: #111111;
+  --color-blanc: #ffffff;
+  --color-panneau: #f2f3f5;
+  --color-corail: #f05b3f;
+  --color-gris: #62646b;
+  --color-trait: rgb(17 17 17 / 0.1);
+
+  --radius-card: clamp(1.5rem, 2.4vw, 2.5rem);
+  --radius-tile: clamp(1rem, 1.6vw, 1.5rem);
+
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+
+  --spacing-gutter: clamp(16px, 3.2vw, 48px);
+  --container-page: 1400px;
+}
+
+@layer base {
+  html {
+    background: var(--color-blanc);
+    color: var(--color-noir);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    scroll-padding-top: 6rem;
+  }
+
+  body {
+    font-size: 1.0625rem;
+    font-weight: 400;
+    line-height: 1.6;
+  }
+
+  @media (min-width: 768px) {
+    body {
+      font-size: 1.125rem;
+    }
+  }
+
+  ::selection {
+    background: var(--color-bleu);
+    color: var(--color-blanc);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-bleu);
+    outline-offset: 3px;
+  }
+
+  .on-dark :focus-visible,
+  .on-dark:focus-visible {
+    outline-color: var(--color-blanc);
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-weight: 500;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  img {
+    max-width: 100%;
+    height: auto;
+  }
+}
+
+/* ---------- Animations au défilement (voir plugins/reveal.client.ts) ---------- */
+
+@media (prefers-reduced-motion: no-preference) {
+  .js [data-reveal]:not([data-reveal="stagger"]),
+  .js [data-reveal="stagger"] > * {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+/* ---------- Mise en valeur dans les textes ---------- */
+
+/* Mots-clés : plus foncés et plus gras que le texte gris qui les entoure */
+strong {
+  font-weight: 600;
+  color: var(--color-noir);
+}
+
+.on-dark strong {
+  color: var(--color-blanc);
+}
+
+strong.bleu {
+  color: var(--color-bleu);
+}
+
+/* Surligneur corail : se trace quand le passage arrive à l'écran (voir reveal.client.ts) */
+.hl {
+  color: var(--color-noir);
+  font-weight: 500;
+  background-image: linear-gradient(
+    transparent 58%,
+    color-mix(in srgb, var(--color-corail) 55%, transparent) 58%,
+    color-mix(in srgb, var(--color-corail) 55%, transparent) 92%,
+    transparent 92%
+  );
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  padding-inline: 0.08em;
+}
+
+.on-dark .hl {
+  color: var(--color-blanc);
+  background-image: linear-gradient(transparent 60%, var(--color-corail) 60%, var(--color-corail) 92%, transparent 92%);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .js .hl {
+    background-size: 0% 100%;
+    transition: background-size 1000ms var(--ease-out) 200ms;
+  }
+  .js .hl.is-on {
+    background-size: 100% 100%;
+  }
+}
+
+/* ---------- Typographie ---------- */
+
+@utility title-xl {
+  font-size: clamp(2.6rem, 1.2rem + 6vw, 6.25rem);
+  font-weight: 500;
+  line-height: 0.98;
+  letter-spacing: -0.045em;
+}
+
+@utility title-lg {
+  font-size: clamp(1.9rem, 1.2rem + 2.8vw, 3.5rem);
+  font-weight: 500;
+  line-height: 1.05;
+  letter-spacing: -0.035em;
+}
+
+@utility title-md {
+  font-size: clamp(1.25rem, 1.05rem + 0.7vw, 1.6rem);
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+@utility lead {
+  font-size: clamp(1.15rem, 1rem + 0.5vw, 1.35rem);
+  line-height: 1.5;
+  color: var(--color-gris);
+}
+
+@utility prose-text {
+  max-width: 62ch;
+  & > p + p {
+    margin-top: 1em;
+  }
+}
+
+@utility page-x {
+  padding-inline: var(--spacing-gutter);
+}
+
+@utility page-w {
+  width: 100%;
+  max-width: var(--container-page);
+  margin-inline: auto;
+}
+
+@utility section-y {
+  padding-block: clamp(3.5rem, 7vw, 6.5rem);
+}
+
+@utility panel {
+  border-radius: var(--radius-card);
+  background: var(--color-panneau);
+}
+
+/* Liens dans le texte */
+@utility link {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.22em;
+  text-decoration-color: color-mix(in srgb, currentColor 40%, transparent);
+  transition: text-decoration-color 160ms ease;
+
+  @media (hover: hover) and (pointer: fine) {
+    &:hover {
+      text-decoration-color: currentColor;
+    }
+  }
+}
+
+/* ---------- Boutons ---------- */
+
+@utility btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75em;
+  min-height: 3.25rem;
+  padding: 0.75rem 1.6rem;
+  border-radius: 999px;
+  font-weight: 500;
+  line-height: 1.2;
+  white-space: nowrap;
+  transition:
+    background-color 180ms ease,
+    color 180ms ease,
+    box-shadow 180ms ease,
+    transform 140ms var(--ease-out);
+
+  &:active {
+    transform: scale(0.97);
+  }
+}
+
+@utility btn-noir {
+  background: var(--color-noir);
+  color: var(--color-blanc);
+
+  @media (hover: hover) and (pointer: fine) {
+    &:hover {
+      background: var(--color-bleu);
+    }
+  }
+}
+
+@utility btn-bleu {
+  background: var(--color-bleu);
+  color: var(--color-blanc);
+
+  @media (hover: hover) and (pointer: fine) {
+    &:hover {
+      background: var(--color-noir);
+    }
+  }
+}
+
+@utility btn-blanc {
+  background: var(--color-blanc);
+  color: var(--color-noir);
+
+  @media (hover: hover) and (pointer: fine) {
+    &:hover {
+      background: var(--color-noir);
+      color: var(--color-blanc);
+    }
+  }
+}
+
+@utility btn-ligne {
+  box-shadow: inset 0 0 0 1.5px currentColor;
+
+  @media (hover: hover) and (pointer: fine) {
+    &:hover {
+      background: var(--color-noir);
+      box-shadow: inset 0 0 0 1.5px var(--color-noir);
+      color: var(--color-blanc);
+    }
+  }
+}
+
+/* Lien avec pastille ronde (flèche dans un cercle) */
+@utility btn-rond {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.85rem;
+  min-height: 3.25rem;
+  font-weight: 500;
+
+  & .rond {
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 50%;
+    box-shadow: inset 0 0 0 1.5px currentColor;
+    transition:
+      background-color 180ms ease,
+      color 180ms ease,
+      transform 220ms var(--ease-out);
+  }
+
+  & .rond svg {
+    width: 1.1rem;
+    height: 1.1rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    &:hover .rond {
+      background: var(--color-noir);
+      color: var(--color-blanc);
+      box-shadow: none;
+      transform: rotate(-45deg);
+    }
+  }
+}
