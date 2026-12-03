@@ -58,7 +58,7 @@ Choix v2 :
 - **Formes** : grands rayons (cartes 28–40 px, boutons pilule), tout est rond.
 - **Motif** : formes de la fresque du salon (`MuralShape`) en noir / bleu, en accompagnement des photos et des cartes — remplacent les icônes génériques.
 - **Packshots** sur panneaux gris clair (`mix-blend-mode: multiply` efface leur fond blanc).
-- **Footer** : grand panneau noir arrondi, enseigne en grand, horaires avec indicateur ouvert/fermé en direct.
+- **Footer** (2026-12-03, choisi par Axel parmi panneau noir / bleu pâle / corail / bleu clair + frise / mosaïque de cartes / arche) : **arche** pleine largeur, fond bleu clair `#C7D0F8`, sommet en voûte elliptique ; enseigne noire centrée sous un arc-en-ciel rayé bleu (`MuralShape rainbow draw`) avec un soleil corail qui se lève (animation liée au scroll via `animation-timeline: view()`, jouée au chargement si non supporté ; centré par marges, jamais par translateX). Puis « Informations pratiques » et 4 colonnes à filets (adresse, horaires avec état en direct, contact, pages), mentions légales. « Pas de bento partout » (retour d'Axel).
 - **Animations** (demandées par Axel le 2026-12-02 : « plus dynamique et visuel ») :
   - Accueil : titre mot par mot, diaporama des locaux en ouverture « diaphragme » + zoom lent + pause (`HeroSlideshow`), rond de l'équipe agrandi, onglets Montures avec pastille glissante, mosaïque (grand visuel de campagne + montures qui flottent, carte bleue au survol), services une couleur par carte (bleu, noir, bleu pâle, gris).
   - Partout : apparitions au scroll via `data-reveal` (`up`, `focus` = flou → net, `stagger`, `pop`) et `data-parallax` — plugin `plugins/reveal.client.ts` (GSAP + ScrollTrigger). Masquage initial seulement si `html.js` (script en tête, filet de 4 s). `prefers-reduced-motion` respecté partout.
@@ -100,6 +100,7 @@ public/images/…            ← photos reprises de l'ancien site
 - GSAP chargé en différé (`import()` dans `reveal.client.ts`), police Outfit préchargée.
 - Lighthouse (build servi en gzip, mobile) : accueil 95 / 100 / 100 / 100, /homme 92, /contact 96 ; desktop accueil 96 / 100 / 100 / 100.
 - L'hébergeur devra : compresser (gzip/brotli) et mettre en cache long `/_nuxt/*` et `/_ipx/*` (fichiers versionnés).
+- **Cloudflare Pages** (choix probable) : build `pnpm generate`, sortie `.output/public`, variables `NODE_VERSION=22` et `PNPM_VERSION=10`. Cache et en-têtes de sécurité dans `public/_headers` ; compression automatique chez Cloudflare.
 
 ## Questions ouvertes / à faire
 

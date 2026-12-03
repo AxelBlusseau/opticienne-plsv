@@ -48,8 +48,10 @@ withDefaults(
 .word {
   display: inline-block;
   overflow: hidden;
-  padding-bottom: 0.08em;
-  margin-bottom: -0.08em;
+  /* Fenêtre élargie (compensée par les marges négatives) : sans elle, l'interligne serré
+     et l'interlettrage négatif rognent le haut des lettres rondes (S, O…) et les accents */
+  padding: 0.14em 0.06em 0.1em;
+  margin: -0.14em -0.06em -0.1em;
   vertical-align: top;
 }
 
@@ -79,7 +81,7 @@ withDefaults(
 
 @keyframes word-up {
   from {
-    transform: translateY(105%);
+    transform: translateY(130%);
   }
 }
 
