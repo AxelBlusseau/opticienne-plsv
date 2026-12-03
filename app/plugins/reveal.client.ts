@@ -3,17 +3,12 @@ import type { ScrollTrigger as ST } from 'gsap/ScrollTrigger'
 
 /**
  * Animations au défilement, déclarées dans le HTML :
- *   data-reveal="up"       apparition en glissant vers le haut
- *   data-reveal="focus"    image qui « fait la mise au point » (flou → net, léger dézoom)
- *   data-reveal="stagger"  les enfants directs apparaissent l'un après l'autre
- *   data-reveal="pop"      forme de la fresque qui surgit en tournant
- *   data-parallax="0.2"    décalage vertical lié au défilement (formes décoratives)
- *
- * Les éléments [data-reveal] sont masqués en CSS seulement si html.js est présent
- * (voir main.css) : sans JS, ou si l'app ne démarre pas, tout reste visible.
+ *   data-reveal="up" | "focus" (flou → net) | "stagger" (enfants l'un après l'autre) | "pop" (forme qui surgit)
+ *   data-parallax="0.2"  décalage vertical lié au défilement
+ * Masquage initial seulement si html.js (main.css) : sans JS, tout reste visible.
  */
 export default defineNuxtPlugin((nuxtApp) => {
-  // GSAP est chargé après l'affichage de la page : il ne pèse pas sur le premier rendu
+  // GSAP chargé après l'affichage : rien sur le premier rendu
   let lib: Promise<{ gsap: typeof GSAP; ScrollTrigger: typeof ST }> | undefined
   const load = () =>
     (lib ??= Promise.all([import('gsap'), import('gsap/ScrollTrigger')]).then(([g, s]) => {
@@ -64,7 +59,6 @@ export default defineNuxtPlugin((nuxtApp) => {
           )
         })
 
-        // Surligneur corail des textes
         gsap.utils.toArray<HTMLElement>('.hl').forEach((el) => {
           ScrollTrigger.create({ trigger: el, start: 'top 85%', once: true, onEnter: () => el.classList.add('is-on') })
         })
@@ -93,13 +87,12 @@ export default defineNuxtPlugin((nuxtApp) => {
     ScrollTrigger.refresh()
   }
 
-  // Après chaque affichage de page (premier chargement et navigation)
-  nuxtApp.hook('page:finish', () => {
+  // Au premier affichage et après chaque navigation
+  const run = () => {
     requestAnimationFrame(() => setup())
-  })
-  nuxtApp.hook('app:mounted', () => {
-    requestAnimationFrame(() => setup())
-  })
+  }
+  nuxtApp.hook('app:mounted', run)
+  nuxtApp.hook('page:finish', run)
 
   // Les images chargées en différé changent la hauteur de la page
   window.addEventListener('load', () => load().then(({ ScrollTrigger }) => ScrollTrigger.refresh()))

@@ -15,7 +15,7 @@ export default defineAppConfig({
     sameAs: ['https://maps.google.com/?cid=852978084304105724'] as string[],
     // Fiche Google Maps du magasin (itinéraire, avis, photos)
     mapsUrl: 'https://maps.google.com/?cid=852978084304105724',
-    // Opening hours, Monday first. Times in Europe/Paris.
+    // Horaires (heure de Paris), du lundi au dimanche
     hours: [
       { day: 'Lundi', short: 'Lun', slots: [] as string[][] },
       { day: 'Mardi', short: 'Mar', slots: [['09:00', '12:30'], ['14:00', '19:00']] },

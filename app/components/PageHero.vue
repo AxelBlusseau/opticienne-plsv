@@ -13,12 +13,8 @@ withDefaults(
 <template>
   <section class="phero page-x page-w" :class="image && 'phero--media'">
     <div class="phero__text">
-      <h1 class="phero__title">
-        <template v-for="(w, i) in title.split(' ')" :key="i">
-          <span class="word"><span class="word__in" :style="{ '--i': i }">{{ w }}</span></span>{{ ' ' }}
-        </template>
-      </h1>
-      <div v-if="$slots.default" class="phero__intro">
+      <h1 class="phero__title"><SplitWords :text="title" /></h1>
+      <div v-if="$slots.default" class="phero__intro load-in" style="--d: 450ms">
         <slot />
       </div>
     </div>
@@ -35,7 +31,7 @@ withDefaults(
           preload
           fetchpriority="high"
           class="phero__img"
-          :style="image.position ? { objectPosition: image.position } : undefined"
+          :style="{ objectPosition: image.position }"
         />
       </div>
       <MuralShape :shape="motif" class="phero__motif" :class="`phero__motif--${motif}`" />
@@ -44,65 +40,12 @@ withDefaults(
 </template>
 
 <style scoped>
-/* ---------- Animations de chargement ---------- */
-.word {
-  display: inline-block;
-  overflow: hidden;
-  /* Fenêtre élargie (compensée par les marges négatives) : sans elle, l'interligne serré
-     et l'interlettrage négatif rognent le haut des lettres rondes (S, O…) et les accents */
-  padding: 0.14em 0.06em 0.1em;
-  margin: -0.14em -0.06em -0.1em;
-  vertical-align: top;
-}
-
-.word__in {
-  display: inline-block;
-}
-
 @media (prefers-reduced-motion: no-preference) {
-  .word__in {
-    animation: word-up 900ms var(--ease-out) both;
-    animation-delay: calc(60ms + var(--i) * 50ms);
-  }
-  .phero__intro {
-    animation: load-up 800ms var(--ease-out) both;
-    animation-delay: 450ms;
-  }
-  /* La photo fait la mise au point */
   .phero__img {
-    animation: focus-in 1400ms var(--ease-out) both;
-    animation-delay: 150ms;
+    animation: focus-in 1400ms var(--ease-out) 150ms both;
   }
   .phero__motif {
-    animation: pop-in 800ms cubic-bezier(0.34, 1.56, 0.64, 1) both;
-    animation-delay: 800ms;
-  }
-}
-
-@keyframes word-up {
-  from {
-    transform: translateY(130%);
-  }
-}
-
-@keyframes load-up {
-  from {
-    opacity: 0;
-    transform: translateY(18px);
-  }
-}
-
-@keyframes focus-in {
-  from {
-    filter: blur(16px);
-    transform: scale(1.1);
-  }
-}
-
-@keyframes pop-in {
-  from {
-    opacity: 0;
-    transform: scale(0.5) rotate(-20deg);
+    animation: pop-in 800ms var(--ease-spring) 800ms both;
   }
 }
 
@@ -178,26 +121,20 @@ withDefaults(
   color: var(--color-noir);
 }
 
-.phero__motif--half {
-  left: 1.5rem;
-  bottom: 0;
-  color: var(--color-corail);
-}
-
-.phero__motif--dots {
-  right: 1.5rem;
-  bottom: 0;
-  color: var(--color-bleu);
-}
-
+.phero__motif--half,
 .phero__motif--rainbow {
   left: 1.5rem;
   bottom: 0;
 }
 
+.phero__motif--dots,
 .phero__motif--arch {
   right: 1.5rem;
   bottom: 0;
   color: var(--color-bleu);
+}
+
+.phero__motif--half {
+  color: var(--color-corail);
 }
 </style>

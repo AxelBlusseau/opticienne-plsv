@@ -2,9 +2,8 @@
 const { shop } = useAppConfig()
 
 const openNow = useOpenNow()
-const arrow = 'M7 17 17 7M8 7h9v9'
 
-// Frise de la journée : 8h → 20h
+// Frise de la journée, de 8h à 20h
 const DAY_START = 8 * 60
 const DAY_END = 20 * 60
 const toMin = (t: string) => Number(t.slice(0, 2)) * 60 + Number(t.slice(3, 5))
@@ -13,7 +12,7 @@ const daySlots = (shop.hours.find((d) => d.slots.length)?.slots ?? []).map(([fro
   left: pct(toMin(from!)),
   width: pct(toMin(to!)) - pct(toMin(from!)),
 }))
-// Repère « maintenant » : seulement un jour d'ouverture, entre 8h et 20h
+// Repère « maintenant » : un jour d'ouverture, entre 8h et 20h
 const nowMarker = computed(() => {
   const s = openNow.value
   if (!s || !shop.hours[s.todayIndex]?.slots.length || s.minutes < DAY_START || s.minutes > DAY_END) return null
@@ -30,7 +29,7 @@ usePageSeo({
 const form = reactive({ nom: '', email: '', telephone: '', message: '', accord: false })
 const sent = ref(false)
 
-// Site statique : le message est préparé dans la messagerie du visiteur.
+// Site statique : le message s'ouvre dans la messagerie du visiteur
 function submit() {
   const body = [`Nom : ${form.nom}`, `E-mail : ${form.email}`, `Téléphone : ${form.telephone || '-'}`, '', form.message].join('\n')
   const subject = `Demande de contact - ${form.nom}`
@@ -52,18 +51,13 @@ function submit() {
       }"
     />
 
-    <!-- Informations -->
     <section class="infos page-x page-w" aria-labelledby="infos-title">
       <h2 id="infos-title" class="title-lg" data-reveal="up">Informations complémentaires</h2>
       <dl class="infos__grid" data-reveal="stagger">
-        <!-- Horaires : état en direct, semaine en pastilles, frise de la journée -->
-        <div class="tile tile--hours on-dark">
+        <div class="tile tile--hours tone-bleu">
           <dt class="tile__label">Horaires</dt>
           <dd class="tile__body">
-            <p class="istatus" :class="openNow ? (openNow.open ? 'istatus--open' : 'istatus--closed') : ''" aria-live="polite">
-              <span class="istatus__dot" aria-hidden="true" />
-              <span>{{ openNow?.label ?? 'Du mardi au samedi' }}</span>
-            </p>
+            <OpenStatus :state="openNow" class="hours-status" />
 
             <ol class="week" aria-hidden="true">
               <li
@@ -71,7 +65,6 @@ function submit() {
                 :key="d.day"
                 class="week__day"
                 :class="[d.slots.length ? 'week__day--open' : 'week__day--closed', openNow?.todayIndex === i && 'week__day--today']"
-                :style="{ '--d': i }"
               >
                 {{ d.day.charAt(0) }}
               </li>
@@ -95,42 +88,39 @@ function submit() {
           </dd>
         </div>
 
-        <div class="tile tile--tel tile--noir on-dark">
+        <div class="tile tile--tel tone-noir">
           <MuralShape shape="u" class="tile__shape" />
           <dt class="tile__label">Téléphone</dt>
           <dd class="tile__body">
             <a :href="shop.phoneHref" class="tile__big tile__stretch">{{ shop.phone }}</a>
-            <span class="tile__cta">Appelez-nous <svg viewBox="0 0 24 24" aria-hidden="true"><path :d="arrow" /></svg></span>
+            <span class="tile__cta">Appelez-nous <AppIcon name="arrow" /></span>
           </dd>
         </div>
 
-        <div class="tile tile--adresse">
-          <span class="lens" aria-hidden="true">
-            <MuralShape shape="dotted-ring" class="lens__ring" />
-            <MuralShape shape="disc" class="lens__dot" />
-          </span>
+        <div class="tile tile--adresse tone-panneau">
+          <MuralLens class="tile__lens" />
           <dt class="tile__label">Adresse</dt>
           <dd class="tile__body">
             <span class="tile__text">{{ shop.street }}<br />{{ shop.postalCode }} {{ shop.city }}, France</span>
             <a :href="shop.mapsUrl" target="_blank" rel="noopener" class="tile__cta tile__stretch">
-              Voir l'itinéraire <svg viewBox="0 0 24 24" aria-hidden="true"><path :d="arrow" /></svg>
+              Voir l'itinéraire <AppIcon name="arrow" />
               <span class="sr-only"> (Google Maps, nouvel onglet)</span>
             </a>
           </dd>
         </div>
 
-        <div class="tile tile--mail tile--pale">
+        <div class="tile tile--mail tone-pale">
           <MuralShape shape="pill" class="tile__shape" />
           <dt class="tile__label">E-mail</dt>
           <dd class="tile__body">
             <span class="tile__text tile__text--mail">{{ shop.email }}</span>
             <a :href="`mailto:${shop.email}`" class="tile__cta tile__stretch">
-              Envoyez-nous un e-mail <svg viewBox="0 0 24 24" aria-hidden="true"><path :d="arrow" /></svg>
+              Envoyez-nous un e-mail <AppIcon name="arrow" />
             </a>
           </dd>
         </div>
 
-        <div class="tile tile--paiement">
+        <div class="tile tile--paiement tone-panneau">
           <MuralShape shape="half" class="tile__shape" />
           <dt class="tile__label">Moyens de paiement</dt>
           <dd class="tile__body">
@@ -142,7 +132,7 @@ function submit() {
           </dd>
         </div>
 
-        <div class="tile tile--acces tile--pale">
+        <div class="tile tile--acces tone-pale">
           <MuralShape shape="arch" class="tile__shape" />
           <dt class="tile__label">Moyens d'accès</dt>
           <dd class="tile__body">
@@ -153,7 +143,7 @@ function submit() {
           </dd>
         </div>
 
-        <div class="tile tile--langues">
+        <div class="tile tile--langues tone-panneau">
           <MuralShape shape="dots" class="tile__shape" />
           <dt class="tile__label">Langues parlées</dt>
           <dd class="tile__body">
@@ -166,13 +156,12 @@ function submit() {
       </dl>
     </section>
 
-    <!-- Formulaire -->
     <section id="formulaire" class="page-x page-w" aria-labelledby="form-title">
-      <div class="contact on-dark" data-reveal="up">
+      <div class="contact tone-bleu" data-reveal="up">
         <div>
           <h2 id="form-title" class="title-lg">Contactez-nous</h2>
           <p class="mt-6 max-w-[40ch] text-white/80">Pour mieux vous servir, nous privilégions la prise de rendez-vous.</p>
-          <a :href="shop.phoneHref" class="btn btn-ligne contact__call mt-8">Appelez-nous : {{ shop.phone }}</a>
+          <a :href="shop.phoneHref" class="btn btn-ligne-clair mt-8">Appelez-nous : {{ shop.phone }}</a>
         </div>
 
         <form class="form" @submit.prevent="submit">
@@ -211,7 +200,6 @@ function submit() {
       </div>
     </section>
 
-    <!-- Nous situer -->
     <section class="situer page-x page-w" aria-labelledby="situer-title">
       <div>
         <h2 id="situer-title" class="title-lg">Nous situer</h2>
@@ -242,7 +230,7 @@ function submit() {
   padding-block: 0 clamp(3rem, 6vw, 5rem);
 }
 
-/* Mosaïque : horaires en grand, une couleur par carte */
+/* Horaires en grand, une couleur par carte */
 .infos__grid {
   display: grid;
   gap: clamp(0.6rem, 1.4vw, 1.25rem);
@@ -259,6 +247,13 @@ function submit() {
       'paiement paiement'
       'acces langues';
   }
+  .tile--hours { grid-area: hours; }
+  .tile--tel { grid-area: tel; }
+  .tile--adresse { grid-area: adresse; }
+  .tile--mail { grid-area: mail; }
+  .tile--paiement { grid-area: paiement; }
+  .tile--acces { grid-area: acces; }
+  .tile--langues { grid-area: langues; }
 }
 
 @media (min-width: 1100px) {
@@ -271,17 +266,6 @@ function submit() {
   }
 }
 
-/* Zones nommées seulement quand la grille a un gabarit (≥ 640 px) */
-@media (min-width: 640px) {
-  .tile--hours { grid-area: hours; }
-  .tile--tel { grid-area: tel; }
-  .tile--adresse { grid-area: adresse; }
-  .tile--mail { grid-area: mail; }
-  .tile--paiement { grid-area: paiement; }
-  .tile--acces { grid-area: acces; }
-  .tile--langues { grid-area: langues; }
-}
-
 .tile {
   position: relative;
   display: flex;
@@ -291,13 +275,12 @@ function submit() {
   padding: clamp(1.4rem, 2.2vw, 2rem);
   overflow: hidden;
   border-radius: var(--radius-card);
-  background: var(--color-panneau);
   transition: transform 400ms var(--ease-out);
 }
 
 .tile__label {
   font-size: 0.95rem;
-  color: var(--color-gris);
+  color: var(--soft);
 }
 
 .tile__body {
@@ -332,14 +315,8 @@ function submit() {
   width: fit-content;
 }
 
-.tile__cta svg {
-  width: 1.1rem;
-  height: 1.1rem;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 2;
-  stroke-linecap: round;
-  stroke-linejoin: round;
+.tile__cta .icon {
+  font-size: 1.1rem;
   transition: transform 300ms var(--ease-out);
 }
 
@@ -360,67 +337,22 @@ function submit() {
   outline-offset: 3px;
 }
 
-/* Formes de la fresque, en haut à droite */
-.tile__shape {
+.tile__shape,
+.tile__lens {
   position: absolute;
   top: clamp(1.25rem, 2vw, 1.75rem);
   right: clamp(1.25rem, 2vw, 1.75rem);
   width: 3.75rem;
-  color: var(--color-noir);
-  transition: transform 600ms cubic-bezier(0.34, 1.56, 0.64, 1);
+  color: var(--shape);
+  transition: transform 600ms var(--ease-spring);
 }
 
-.tile--noir {
-  background: var(--color-noir);
-  color: var(--color-blanc);
-}
-
-.tile--noir .tile__label {
-  color: rgb(255 255 255 / 0.6);
-}
-
-.tile--noir .tile__shape {
-  color: var(--color-bleu-clair);
-}
-
-.tile--pale {
-  background: var(--color-bleu-pale);
-  color: var(--color-bleu-fonce);
-}
-
-.tile--pale .tile__label {
-  color: rgb(26 42 156 / 0.7);
-}
-
-.tile--pale .tile__shape {
-  color: var(--color-bleu);
+.tile__lens {
+  width: 4.25rem;
 }
 
 .tile--langues .tile__shape {
   color: var(--color-corail);
-}
-
-/* Loupe : anneau pointillé + point corail (comme la page 404) */
-.lens {
-  position: absolute;
-  top: clamp(1.1rem, 1.8vw, 1.5rem);
-  right: clamp(1.1rem, 1.8vw, 1.5rem);
-  display: grid;
-  place-items: center;
-  width: 4.25rem;
-  aspect-ratio: 1;
-}
-
-.lens__ring {
-  position: absolute;
-  inset: 0;
-  color: var(--color-bleu);
-}
-
-.lens__dot {
-  width: 26%;
-  color: var(--color-corail);
-  transition: transform 500ms cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
 /* Pastilles (paiement, accès, langues) */
@@ -442,45 +374,18 @@ function submit() {
 .tile--hours {
   gap: 1.5rem;
   padding: clamp(1.5rem, 3vw, 2.75rem);
-  background: var(--color-bleu);
-  color: var(--color-blanc);
-}
-
-.tile--hours .tile__label {
-  color: rgb(255 255 255 / 0.7);
 }
 
 .tile--hours .tile__body {
   gap: clamp(1.25rem, 2.4vw, 2rem);
 }
 
-.istatus {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.55rem;
-  width: fit-content;
-  padding: 0.45rem 1rem;
-  border-radius: 999px;
+.tile--hours .hours-status {
   background: rgb(255 255 255 / 0.14);
+  color: inherit;
+  font-weight: 500;
 }
 
-.istatus__dot {
-  width: 0.6rem;
-  height: 0.6rem;
-  border-radius: 50%;
-  background: rgb(255 255 255 / 0.5);
-}
-
-.istatus--open .istatus__dot {
-  background: #3ddc84;
-  box-shadow: 0 0 0 4px rgb(61 220 132 / 0.25);
-}
-
-.istatus--closed .istatus__dot {
-  background: var(--color-corail);
-}
-
-/* Semaine en pastilles */
 .week {
   display: flex;
   gap: clamp(0.3rem, 1vw, 0.6rem);
@@ -522,8 +427,9 @@ function submit() {
   margin-bottom: 0.5rem;
 }
 
-.hours__days {
-  color: rgb(255 255 255 / 0.7);
+.hours__days,
+.hours__closed {
+  color: var(--soft);
 }
 
 .hours__slots {
@@ -538,10 +444,8 @@ function submit() {
 .hours__closed {
   display: grid;
   grid-template-columns: 6.5rem auto;
-  color: rgb(255 255 255 / 0.7);
 }
 
-/* Frise de la journée, 8h → 20h */
 .day {
   position: relative;
   height: 0.75rem;
@@ -556,7 +460,6 @@ function submit() {
   bottom: 0;
   border-radius: 999px;
   background: var(--color-blanc);
-  transform-origin: left center;
 }
 
 .day__now {
@@ -586,8 +489,8 @@ function submit() {
   right: 0;
 }
 
+/* Le jour en cours respire, le repère « maintenant » pulse */
 @media (prefers-reduced-motion: no-preference) {
-  /* Les pastilles du jour respirent, le repère « maintenant » pulse */
   .week__day--today {
     animation: today 2.4s ease-in-out infinite;
   }
@@ -598,9 +501,6 @@ function submit() {
     border-radius: 50%;
     background: var(--color-corail);
     animation: ping 2.4s var(--ease-out) infinite;
-  }
-  .lens__ring {
-    animation: spin 24s linear infinite;
   }
 }
 
@@ -613,17 +513,10 @@ function submit() {
 @keyframes ping {
   from {
     opacity: 0.6;
-    transform: scale(1);
   }
   to {
     opacity: 0;
     transform: scale(2.6);
-  }
-}
-
-@keyframes spin {
-  to {
-    transform: rotate(1turn);
   }
 }
 
@@ -638,35 +531,26 @@ function submit() {
   .tile--langues:hover .tile__shape {
     transform: translateY(-6px) rotate(180deg);
   }
-  .tile:hover .lens__dot {
+  .tile:hover .tile__lens :deep(.lens__dot) {
     transform: scale(1.6);
   }
-  .tile:hover .tile__cta svg {
+  .tile:hover .tile__cta .icon {
     transform: translate(3px, -3px);
   }
 }
 
+/* ---------- Formulaire ---------- */
 .contact {
   display: grid;
   gap: 3rem;
   padding: clamp(1.75rem, 5vw, 4.5rem);
   border-radius: var(--radius-card);
-  background: var(--color-bleu);
-  color: var(--color-blanc);
 }
 
 @media (min-width: 1024px) {
   .contact {
     grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
     gap: clamp(3rem, 6vw, 6rem);
-  }
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .contact__call:hover {
-    background: var(--color-blanc);
-    box-shadow: inset 0 0 0 1.5px var(--color-blanc);
-    color: var(--color-noir);
   }
 }
 
@@ -732,6 +616,7 @@ function submit() {
   accent-color: var(--color-noir);
 }
 
+/* ---------- Nous situer ---------- */
 .situer {
   display: grid;
   gap: 3rem;

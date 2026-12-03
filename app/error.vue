@@ -26,13 +26,10 @@ const goHome = () => clearError({ redirect: '/' })
       <section class="lost page-x page-w">
         <p class="lost__code" aria-hidden="true">
           <span>4</span>
-          <span class="lost__lens">
-            <MuralShape shape="dotted-ring" class="lost__ring" />
-            <MuralShape shape="disc" class="lost__dot" />
-          </span>
+          <MuralLens class="lost__lens" />
           <span>4</span>
         </p>
-        <h1 class="lost__title">{{ notFound ? 'Oups, la vue se brouille…' : 'Une erreur est survenue' }}</h1>
+        <h1 class="lost__title title-lg">{{ notFound ? 'Oups, la vue se brouille…' : 'Une erreur est survenue' }}</h1>
         <p class="lead max-w-[44ch]">
           {{
             notFound
@@ -72,29 +69,7 @@ const goHome = () => clearError({ redirect: '/' })
 }
 
 .lost__lens {
-  position: relative;
-  display: grid;
-  place-items: center;
   width: 0.78em;
-  aspect-ratio: 1;
-}
-
-.lost__ring {
-  position: absolute;
-  inset: 0;
-  color: var(--color-bleu);
-}
-
-.lost__dot {
-  width: 22%;
-  color: var(--color-corail);
-}
-
-.lost__title {
-  font-size: clamp(1.9rem, 1.2rem + 2.8vw, 3.5rem);
-  font-weight: 500;
-  line-height: 1.05;
-  letter-spacing: -0.035em;
 }
 
 .lost__links {
@@ -105,7 +80,6 @@ const goHome = () => clearError({ redirect: '/' })
   margin-top: 1rem;
 }
 
-/* Le titre fait la mise au point, l'anneau tourne lentement */
 @media (prefers-reduced-motion: no-preference) {
   .lost__code,
   .lost__title {
@@ -113,22 +87,6 @@ const goHome = () => clearError({ redirect: '/' })
   }
   .lost__title {
     animation-delay: 250ms;
-  }
-  .lost__ring {
-    animation: spin 18s linear infinite;
-  }
-}
-
-@keyframes focus-in {
-  from {
-    filter: blur(14px);
-    opacity: 0.3;
-  }
-}
-
-@keyframes spin {
-  to {
-    transform: rotate(1turn);
   }
 }
 </style>

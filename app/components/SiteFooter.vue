@@ -1,8 +1,5 @@
 <script setup lang="ts">
-/**
- * Footer « arche » : toute la largeur, sommet en voûte comme les arches de la fresque.
- * L'enseigne est posée sous un arc-en-ciel rayé avec un soleil corail qui se lève.
- */
+/** Footer en arche (comme la fresque) : enseigne sous un arc-en-ciel, soleil corail qui se lève */
 const { shop, nav } = useAppConfig()
 const openNow = useOpenNow()
 const year = new Date().getFullYear()
@@ -14,7 +11,6 @@ const fmt = (t: string) => t.replace(':', 'h')
   <footer class="arch">
     <div class="arch__dome">
       <div class="page-x page-w">
-        <!-- L'enseigne sous l'arc-en-ciel -->
         <NuxtLink to="/" class="arch__sign" aria-label="L'Opticien.e, retour à l'accueil">
           <span class="arch__sky" aria-hidden="true">
             <MuralShape shape="rainbow" draw class="arch__rainbow" />
@@ -54,10 +50,7 @@ const fmt = (t: string) => t.replace(':', 'h')
 
           <section aria-labelledby="fa-horaires">
             <h3 id="fa-horaires" class="arch__h">Horaires</h3>
-            <p class="status" :class="openNow ? (openNow.open ? 'status--open' : 'status--closed') : ''" aria-live="polite">
-              <span class="status__dot" aria-hidden="true" />
-              <span>{{ openNow?.label ?? 'Du mardi au samedi' }}</span>
-            </p>
+            <OpenStatus :state="openNow" class="arch__status" />
             <dl class="hours">
               <div v-for="(d, i) in shop.hours" :key="d.day" class="hours__row" :class="openNow?.todayIndex === i && 'hours__row--today'">
                 <dt>{{ d.day }}</dt>
@@ -119,7 +112,6 @@ const fmt = (t: string) => t.replace(':', 'h')
   font-size: 1rem;
 }
 
-/* Toute la largeur, sommet en voûte elliptique */
 .arch__dome {
   --dome: clamp(6rem, 16vw, 16rem);
   padding-top: clamp(3.5rem, 8vw, 7.5rem);
@@ -128,7 +120,7 @@ const fmt = (t: string) => t.replace(':', 'h')
   color: var(--color-noir);
 }
 
-/* Textes secondaires : noir atténué (contraste ≥ 4,5:1 sur le bleu clair) */
+/* Contraste ≥ 4,5:1 sur le bleu clair */
 .arch__soft {
   color: rgb(17 17 17 / 0.8);
 }
@@ -157,9 +149,7 @@ const fmt = (t: string) => t.replace(':', 'h')
   color: var(--color-bleu);
 }
 
-/* Soleil corail qui se lève au centre des arcs.
-   Centré par les marges (pas de translateX) : l'animation et le survol ne font
-   que monter/agrandir depuis le bas-centre, sans jamais le décentrer. */
+/* Centré par les marges : un translateX serait amplifié par le zoom et le décentrerait */
 .arch__sun {
   position: absolute;
   inset-inline: 0;
@@ -196,7 +186,7 @@ const fmt = (t: string) => t.replace(':', 'h')
 
 @media (hover: hover) and (pointer: fine) {
   .arch__sun {
-    transition: scale 600ms cubic-bezier(0.34, 1.56, 0.64, 1);
+    transition: scale 600ms var(--ease-spring);
   }
   .arch__sign:hover .arch__sun {
     scale: 1.12;
@@ -249,31 +239,9 @@ const fmt = (t: string) => t.replace(':', 'h')
   white-space: nowrap;
 }
 
-.status {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.55rem;
+.arch__cols .arch__status {
   margin-bottom: 1rem;
-  padding: 0.4rem 0.9rem;
-  border-radius: 999px;
-  background: var(--color-blanc);
-  font-weight: 500;
-}
-
-.status__dot {
-  width: 0.55rem;
-  height: 0.55rem;
-  border-radius: 50%;
-  background: rgb(17 17 17 / 0.3);
-}
-
-.status--open .status__dot {
-  background: #1fb866;
-  box-shadow: 0 0 0 4px rgb(31 184 102 / 0.2);
-}
-
-.status--closed .status__dot {
-  background: var(--color-corail);
+  padding-block: 0.4rem;
 }
 
 .hours {

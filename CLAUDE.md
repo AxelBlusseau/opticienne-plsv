@@ -72,19 +72,25 @@ Choix v2 :
 app/
   app.config.ts            ← coordonnées, horaires (sources uniques), navigation
   app.vue                  ← layout + JSON-LD Optician + canonical + titleTemplate
-  assets/css/main.css      ← tokens Tailwind v4 (@theme), boutons, liens, panneaux
+  assets/css/main.css      ← tokens (@theme), keyframes communes, tons de cartes, carte monture, boutons
   components/
-    MuralShape.vue         ← formes SVG inspirées de la fresque du salon
+    MuralShape.vue         ← formes SVG de la fresque (noms : types/mural.ts)
+    MuralLens.vue          ← loupe (anneau pointillé + point corail) : contact, 404
+    AppIcon.vue            ← icônes trait (arrow, plus, prev, next, close)
+    SplitWords.vue         ← titre révélé mot par mot (accueil, PageHero)
+    OpenStatus.vue         ← pastille « Ouvert jusqu'à… » (hero, footer, contact)
     HeroSlideshow.vue      ← diaporama du hero (accueil)
     PageHero.vue           ← en-tête des pages intérieures (titre + intro en slot + photo)
-    FrameGallery.vue       ← galerie en colonnes + « Afficher davantage » + visionneuse <dialog>
+    FrameGallery.vue       ← galerie + « Afficher davantage » + visionneuse <dialog>
     SiteHeader.vue / SiteFooter.vue / QuestionCta.vue / LegalPage.vue
   plugins/reveal.client.ts ← animations au scroll (data-reveal / data-parallax)
-  composables/useOpenNow.ts← « Ouvert jusqu'à… / Fermé, ouvre… » (heure de Paris, client uniquement)
+  composables/useOpenNow.ts← état d'ouverture (heure de Paris, client uniquement)
   data/galleries.ts, marques.ts
   pages/                   ← mêmes URL que l'ancien site
 public/images/…            ← photos reprises de l'ancien site
 ```
+
+- **Conventions CSS** : cartes colorées = classe `tone-panneau|bleu|noir|pale|corail` (fond + texte + `var(--soft)` pour le texte secondaire + `var(--shape)` pour les formes ; bleu/noir valent `on-dark`). Carte monture = `.frame` + `.frame--packshot|photo` + `.frame__float` / `.frame__img` / `.frame__badge`. Bouton à contour sur fond bleu = `btn-ligne-clair`.
 
 - Images rendues uniquement côté client = pas générées par IPX → la visionneuse utilise les fichiers d'origine ; les éléments masqués utilisent `v-show` (pas `v-if`) pour être pré-générés.
 - Vérifs : `pnpm nuxt typecheck`, `pnpm generate` (sortie `.output/public`, 100 % statique).

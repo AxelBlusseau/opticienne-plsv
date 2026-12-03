@@ -98,13 +98,13 @@ onBeforeUnmount(() => {
           @click="open = !open"
         >
           <span class="sr-only">{{ open ? 'Fermer le menu' : 'Ouvrir le menu' }}</span>
-          <span class="toggle__bar" aria-hidden="true" />
-          <span class="toggle__bar" aria-hidden="true" />
+          <span class="toggle__bar toggle__bar--top" aria-hidden="true" />
+          <span class="toggle__bar toggle__bar--bottom" aria-hidden="true" />
         </button>
       </div>
     </div>
 
-    <div id="menu-mobile" class="mobile on-dark" :class="open && 'mobile--open'" :inert="!open">
+    <div id="menu-mobile" class="mobile tone-bleu" :class="open && 'mobile--open'" :inert="!open">
       <nav aria-label="Navigation mobile" class="mobile__nav page-x">
         <ul class="mobile__list">
           <li v-for="item in nav" :key="item.to">
@@ -134,10 +134,19 @@ onBeforeUnmount(() => {
   position: sticky;
   top: 0;
   z-index: 50;
-  background: rgb(255 255 255 / 0.92);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
   transition: box-shadow 200ms ease;
+}
+
+/* Flou sur un calque à part : sur le header, il enfermerait le menu mobile (fixed)
+   dans sa hauteur (WebKit, navigateur d'Instagram) */
+.header::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: rgb(255 255 255 / 0.92);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
 }
 
 .header--scrolled {
@@ -145,9 +154,11 @@ onBeforeUnmount(() => {
 }
 
 .header--open {
-  background: transparent;
-  backdrop-filter: none;
   box-shadow: none;
+}
+
+.header--open::before {
+  visibility: hidden;
 }
 
 .skip {
@@ -181,10 +192,12 @@ onBeforeUnmount(() => {
 .header__logo {
   position: relative;
   z-index: 2;
+  display: block;
   flex: none;
 }
 
-.header--open .header__logo {
+/* Sur l'image : posé sur le lien, WebKit ne l'affiche pas */
+.header--open .header__logo :deep(img) {
   filter: invert(1) hue-rotate(180deg);
 }
 
@@ -379,11 +392,11 @@ onBeforeUnmount(() => {
     background-color 200ms ease;
 }
 
-.toggle__bar:first-of-type {
+.toggle__bar--top {
   transform: translateY(-3.5px);
 }
 
-.toggle__bar:last-of-type {
+.toggle__bar--bottom {
   transform: translateY(3.5px);
 }
 
@@ -391,11 +404,11 @@ onBeforeUnmount(() => {
   background: var(--color-blanc);
 }
 
-.header--open .toggle__bar:first-of-type {
+.header--open .toggle__bar--top {
   transform: rotate(45deg);
 }
 
-.header--open .toggle__bar:last-of-type {
+.header--open .toggle__bar--bottom {
   transform: rotate(-45deg);
 }
 
@@ -405,8 +418,6 @@ onBeforeUnmount(() => {
   inset: 0;
   z-index: 1;
   overflow: hidden auto;
-  background: var(--color-bleu);
-  color: var(--color-blanc);
   clip-path: circle(0% at calc(100% - var(--spacing-gutter) - 1.5rem) 2.25rem);
   visibility: hidden;
   transition:

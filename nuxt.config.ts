@@ -26,8 +26,7 @@ export default defineNuxtConfig({
       ],
       script: [
         {
-          // Active le masquage des éléments animés au scroll. Filet de sécurité :
-          // si les animations ne démarrent pas en 4 s, tout est réaffiché.
+          // Masque les éléments animés ; tout réapparaît si les animations ne démarrent pas en 4 s
           innerHTML:
             "document.documentElement.classList.add('js');setTimeout(function(){if(!window.__revealReady)document.documentElement.classList.remove('js')},4000)",
           tagPosition: 'head',
@@ -50,7 +49,7 @@ export default defineNuxtConfig({
 
   fonts: {
     families: [
-      // Téléchargée au build et servie depuis le site : aucun appel à Google côté visiteur
+      // Auto-hébergée : aucun appel à Google côté visiteur
       { name: 'Outfit', provider: 'google', weights: [300, 400, 500, 600], subsets: ['latin', 'latin-ext'], preload: true },
     ],
   },
@@ -60,8 +59,7 @@ export default defineNuxtConfig({
     prerender: {
       crawlLinks: true,
       routes: ['/'],
-      // homme.html plutôt que homme/index.html : /homme est servi tel quel, sans redirection
-      // vers /homme/ (l'URL canonique n'a pas de slash final, comme sur l'ancien site)
+      // homme.html (et non homme/index.html) : URL sans slash final, comme l'ancien site
       autoSubfolderIndex: false,
     },
   },

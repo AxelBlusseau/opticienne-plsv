@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import type { MuralShapeName } from '~/types/mural'
+
 usePageSeo({
   title: 'Nos services',
   description:
@@ -6,11 +8,8 @@ usePageSeo({
   breadcrumb: [{ name: 'Services', path: '/a-propos' }],
 })
 
-type Tone = 'panneau' | 'bleu' | 'pale' | 'noir'
-type Shape = 'half' | 'arch' | 'u' | 'dots' | 'rainbow' | 'pill' | 'disc' | 'dotted-ring'
-
-// Mosaïque : les cartes les plus fournies en large, une couleur et une forme de la fresque par carte
-const produits: { title: string; items: string[]; extra?: string[]; tone: Tone; shape: Shape; wide?: boolean }[] = [
+// Les cartes les plus fournies en large
+const produits: { title: string; items: string[]; extra?: string[]; tone: 'panneau' | 'bleu' | 'pale' | 'noir'; shape: MuralShapeName; wide?: boolean }[] = [
   { title: 'Services', items: ['Vente', 'Réparation', 'Dépannage'], tone: 'panneau', shape: 'half' },
   { title: 'Lunettes', items: ['Montures', 'Verres', 'Lunettes de vue', 'Solaires'], tone: 'bleu', shape: 'rainbow', wide: true },
   { title: 'Tous types de verres', items: ['Transitions', 'Solaires', 'Progressifs'], tone: 'pale', shape: 'dotted-ring' },
@@ -46,13 +45,12 @@ const produits: { title: string; items: string[]; extra?: string[]; tone: Tone; 
       </div>
       <NuxtLink to="/contact" class="note mt-8">
         <span>Rendez-vous chez L'Opticien.e, au Poiré sur Vie en Vendée (85) pour commander vos lunettes ou vos lentilles de vue.</span>
-        <span class="note__arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8" /></svg></span>
+        <span class="note__arrow"><AppIcon name="arrow" /></span>
       </NuxtLink>
     </PageHero>
 
-    <!-- Service personnalisé -->
     <section class="page-x page-w" aria-labelledby="perso-title">
-      <div class="perso on-dark" data-reveal="up">
+      <div class="perso tone-bleu" data-reveal="up">
         <div class="perso__text">
           <h2 id="perso-title" class="title-lg">Un service personnalisé</h2>
           <p class="perso__sub">Une offre deuxième paire multi-activités</p>
@@ -70,7 +68,7 @@ const produits: { title: string; items: string[]; extra?: string[]; tone: Tone; 
         </div>
         <div class="perso__media">
           <NuxtImg
-          format="webp"
+            format="webp"
             src="/images/magasin/boutique-comptoir-bleu.jpg"
             alt="Le comptoir bleu du magasin et ses présentoirs de montures"
             width="1280"
@@ -85,7 +83,6 @@ const produits: { title: string; items: string[]; extra?: string[]; tone: Tone; 
       </div>
     </section>
 
-    <!-- Les produits -->
     <section class="produits page-x page-w" aria-labelledby="produits-title">
       <h2 id="produits-title" class="title-lg produits__title" data-reveal="up">Les produits</h2>
       <dl class="produits__grid" data-reveal="stagger">
@@ -93,7 +90,7 @@ const produits: { title: string; items: string[]; extra?: string[]; tone: Tone; 
           v-for="(p, i) in produits"
           :key="p.title"
           class="produit"
-          :class="[`produit--${p.tone}`, p.wide && 'produit--wide', (p.tone === 'bleu' || p.tone === 'noir') && 'on-dark']"
+          :class="[`tone-${p.tone}`, p.wide && 'produit--wide']"
         >
           <span class="produit__num" aria-hidden="true">{{ String(i + 1).padStart(2, '0') }}</span>
           <MuralShape :shape="p.shape" :draw="p.shape === 'rainbow' || p.shape === 'arch'" class="produit__shape" />
@@ -137,19 +134,10 @@ const produits: { title: string; items: string[]; extra?: string[]; tone: Tone; 
   border-radius: 50%;
   background: var(--color-noir);
   color: var(--color-blanc);
+  font-size: 1.1rem;
   transition:
     transform 220ms var(--ease-out),
     background-color 180ms ease;
-}
-
-.note__arrow svg {
-  width: 1.1rem;
-  height: 1.1rem;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.8;
-  stroke-linecap: round;
-  stroke-linejoin: round;
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -167,8 +155,6 @@ const produits: { title: string; items: string[]; extra?: string[]; tone: Tone; 
   gap: 2.5rem;
   padding: clamp(1.5rem, 4.5vw, 4.5rem);
   border-radius: var(--radius-card);
-  background: var(--color-bleu);
-  color: var(--color-blanc);
 }
 
 @media (min-width: 1024px) {
@@ -242,14 +228,13 @@ const produits: { title: string; items: string[]; extra?: string[]; tone: Tone; 
   padding: clamp(1.5rem, 2.4vw, 2.25rem);
   overflow: hidden;
   border-radius: var(--radius-card);
-  background: var(--color-panneau);
   transition: transform 400ms var(--ease-out);
 }
 
 .produit__num {
   font-size: 0.95rem;
   font-variant-numeric: tabular-nums;
-  color: var(--color-gris);
+  color: var(--soft);
 }
 
 .produit__shape {
@@ -257,8 +242,8 @@ const produits: { title: string; items: string[]; extra?: string[]; tone: Tone; 
   top: clamp(1.4rem, 2.2vw, 2rem);
   right: clamp(1.4rem, 2.2vw, 2rem);
   width: 4rem;
-  color: var(--color-noir);
-  transition: transform 600ms cubic-bezier(0.34, 1.56, 0.64, 1);
+  color: var(--shape);
+  transition: transform 600ms var(--ease-spring);
 }
 
 .produit--wide .produit__shape {
@@ -299,62 +284,22 @@ const produits: { title: string; items: string[]; extra?: string[]; tone: Tone; 
   transition-delay: calc(var(--c, 0) * 35ms);
 }
 
-/* ----- Tons ----- */
-.produit--bleu {
-  background: var(--color-bleu);
-  color: var(--color-blanc);
-}
-
-.produit--bleu .produit__num {
-  color: rgb(255 255 255 / 0.65);
-}
-
-.produit--bleu .produit__shape {
-  color: var(--color-blanc);
-}
-
-.produit--bleu .produit__list li {
+/* Pastilles selon le ton de la carte ; « Avec / sans correction » en corail */
+.tone-bleu .produit__list li {
   background: rgb(255 255 255 / 0.14);
   box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.25);
 }
 
-.produit--noir {
-  background: var(--color-noir);
-  color: var(--color-blanc);
-}
-
-.produit--noir .produit__num {
-  color: rgb(255 255 255 / 0.55);
-}
-
-.produit--noir .produit__shape {
-  color: var(--color-bleu-clair);
-}
-
-.produit--noir .produit__list li {
+.tone-noir .produit__list li {
   background: rgb(255 255 255 / 0.1);
 }
 
-/* Avec / sans correction : touche corail */
-.produit--noir .produit__list--extra li {
+.tone-noir .produit__list--extra li {
   background: var(--color-corail);
   color: var(--color-noir);
 }
 
-.produit--pale {
-  background: var(--color-bleu-pale);
-  color: var(--color-bleu-fonce);
-}
-
-.produit--pale .produit__num {
-  color: rgb(26 42 156 / 0.65);
-}
-
-.produit--pale .produit__shape {
-  color: var(--color-bleu);
-}
-
-/* Forme « pastille » corail : une seule touche par ligne */
+/* Une seule touche corail */
 .produit:nth-child(7) .produit__shape {
   color: var(--color-corail);
 }
@@ -369,16 +314,16 @@ const produits: { title: string; items: string[]; extra?: string[]; tone: Tone; 
   .produit:hover .produit__list li {
     transform: translateY(-3px);
   }
-  .produit--panneau:hover .produit__list li,
-  .produit--pale:hover .produit__list li {
+  .tone-panneau:hover .produit__list li,
+  .tone-pale:hover .produit__list li {
     background: var(--color-bleu);
     color: var(--color-blanc);
   }
-  .produit--bleu:hover .produit__list li {
+  .tone-bleu:hover .produit__list li {
     background: var(--color-blanc);
     color: var(--color-bleu);
   }
-  .produit--noir:hover .produit__list li:not(.produit__list--extra li) {
+  .tone-noir:hover .produit__list li:not(.produit__list--extra li) {
     background: var(--color-blanc);
     color: var(--color-noir);
   }

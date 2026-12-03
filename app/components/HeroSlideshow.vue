@@ -1,8 +1,7 @@
 <script setup lang="ts">
 /**
- * Diaporama des locaux : chaque photo s'ouvre comme un diaphragme (cercle qui s'agrandit),
- * avec un léger zoom lent. Défilement automatique avec bouton pause (WCAG 2.2.2),
- * arrêté si l'onglet est masqué ou si l'utilisateur préfère réduire les animations.
+ * Diaporama des locaux : ouverture en diaphragme et zoom lent.
+ * Bouton pause (WCAG 2.2.2) ; arrêté si l'onglet est masqué ou en mouvement réduit.
  */
 const props = withDefaults(
   defineProps<{
@@ -61,8 +60,7 @@ onBeforeUnmount(() => {
       :class="{ 'is-active': i === current, 'is-prev': i === previous, 'is-next': i === (current + 1) % slides.length }"
       :aria-hidden="i !== current"
     >
-      <!-- Images en lazy dans des diapos en display:none : seules la photo affichée
-           et la suivante sont téléchargées (toutes restent dans le HTML pour être pré-générées) -->
+      <!-- Diapos en display:none + lazy : seules l'actuelle et la suivante sont téléchargées -->
       <NuxtImg
         format="webp"
         :src="s.src"

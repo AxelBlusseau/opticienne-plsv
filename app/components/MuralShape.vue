@@ -1,14 +1,10 @@
 <script setup lang="ts">
-/**
- * Formes inspirées de la fresque du salon (demi-cercles, arches, « U », pointillés, arcs rayés).
- * Couleur = currentColor. Purement décoratif (aria-hidden).
- */
-type Shape = 'half' | 'arch' | 'u' | 'dots' | 'rainbow' | 'pill' | 'disc' | 'dotted-ring'
+/** Forme décorative de la fresque du salon, en currentColor. `draw` trace les arcs à l'arrivée à l'écran. */
+import type { MuralShapeName } from '~/types/mural'
 
-const props = withDefaults(defineProps<{ shape: Shape; draw?: boolean }>(), { draw: false })
+const props = withDefaults(defineProps<{ shape: MuralShapeName; draw?: boolean }>(), { draw: false })
 const id = useId()
 
-// Tracé des arcs quand la forme arrive à l'écran
 const root = useTemplateRef<SVGSVGElement>('root')
 const drawn = ref(false)
 let io: IntersectionObserver | undefined
@@ -122,7 +118,6 @@ const viewBox = computed(() => {
   overflow: visible;
 }
 
-/* Tracé des arcs à l'arrivée dans l'écran (seulement si JS actif) */
 @media (prefers-reduced-motion: no-preference) {
   :global(.js) .mural--draw path {
     stroke-dasharray: 1;

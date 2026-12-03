@@ -14,7 +14,7 @@ async function showMore() {
   items.value?.[first]?.querySelector('button')?.focus()
 }
 
-/* ---------- Visionneuse ---------- */
+// Visionneuse
 const dialog = useTemplateRef<HTMLDialogElement>('dialog')
 const current = ref(0)
 const photo = computed(() => props.photos[current.value]!)
@@ -49,20 +49,20 @@ function onBackdrop(e: MouseEvent) {
         :key="p.src"
         class="gallery__item"
       >
-        <button type="button" class="gallery__btn" :class="`gallery__btn--${p.kind}`" :style="{ '--i': i % 7 }" @click="openAt(i)">
-          <span class="gallery__float">
+        <button type="button" class="frame gallery__btn" :class="`frame--${p.kind}`" :style="{ '--i': i % 7 }" @click="openAt(i)">
+          <span class="frame__float">
             <NuxtImg
-          format="webp"
+              format="webp"
               :src="p.src"
               :alt="p.alt"
               :width="p.width"
               :height="p.height"
               sizes="xs:50vw md:33vw xl:340px"
               loading="lazy"
-              class="gallery__img"
+              class="frame__img"
             />
           </span>
-          <span class="gallery__zoom" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 6v12M6 12h12" /></svg></span>
+          <span class="frame__badge"><AppIcon name="plus" /></span>
           <span class="sr-only">Agrandir</span>
         </button>
       </li>
@@ -74,7 +74,7 @@ function onBackdrop(e: MouseEvent) {
 
     <dialog ref="dialog" class="viewer on-dark" :aria-label="label" @keydown="onKey" @click="onBackdrop">
       <div class="viewer__frame">
-        <!-- Fichier d'origine : les variantes IPX ne sont générées que pour les images rendues côté serveur -->
+        <!-- Fichier d'origine : IPX ne génère que les images rendues au build -->
         <img :key="photo.src" :src="photo.src" :alt="photo.alt" :width="photo.width" :height="photo.height" class="viewer__img" />
         <p class="viewer__caption">
           <span>{{ photo.alt }}</span>
@@ -83,16 +83,16 @@ function onBackdrop(e: MouseEvent) {
       </div>
       <button type="button" class="viewer__nav viewer__nav--prev" @click="go(-1)">
         <span class="sr-only">Photo précédente</span>
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
+        <AppIcon name="prev" />
       </button>
       <button type="button" class="viewer__nav viewer__nav--next" @click="go(1)">
         <span class="sr-only">Photo suivante</span>
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg>
+        <AppIcon name="next" />
       </button>
       <form method="dialog">
         <button type="submit" class="viewer__close" autofocus>
           <span class="sr-only">Fermer</span>
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
+          <AppIcon name="close" />
         </button>
       </form>
     </dialog>
@@ -119,113 +119,7 @@ function onBackdrop(e: MouseEvent) {
 }
 
 .gallery__btn {
-  position: relative;
-  display: block;
-  width: 100%;
-  aspect-ratio: 1;
-  overflow: hidden;
-  border-radius: var(--radius-card);
-  background: var(--color-panneau);
   cursor: zoom-in;
-  transition: background-color 350ms var(--ease-out);
-}
-
-.gallery__float {
-  display: block;
-  width: 100%;
-  height: 100%;
-}
-
-.gallery__img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  transition: transform 600ms var(--ease-out);
-}
-
-/* Monture détourée : posée au centre de la carte, fond blanc effacé.
-   Le mode de fusion est sur le conteneur animé : sur l'image, l'animation
-   l'isolerait du fond de la carte. */
-.gallery__btn--packshot .gallery__float {
-  mix-blend-mode: multiply;
-}
-
-.gallery__btn--packshot .gallery__img {
-  object-fit: contain;
-  padding: 14%;
-  filter: brightness(1.04) contrast(1.06);
-}
-
-.gallery__btn--photo .gallery__img {
-  object-fit: cover;
-}
-
-/* Les montures flottent doucement, chacune à son rythme */
-@media (prefers-reduced-motion: no-preference) {
-  .gallery__btn--packshot .gallery__float {
-    animation: float 4.5s ease-in-out infinite;
-    animation-delay: calc(var(--i, 0) * -0.9s);
-  }
-}
-
-@keyframes float {
-  50% {
-    transform: translateY(-12px) rotate(-2deg);
-  }
-}
-
-.gallery__zoom {
-  position: absolute;
-  right: 0.85rem;
-  bottom: 0.85rem;
-  display: grid;
-  place-items: center;
-  width: 2.5rem;
-  height: 2.5rem;
-  border-radius: 50%;
-  background: var(--color-blanc);
-  color: var(--color-noir);
-  opacity: 0;
-  transform: scale(0.6);
-  transition:
-    opacity 200ms ease,
-    transform 260ms var(--ease-out);
-}
-
-.gallery__zoom svg {
-  width: 1rem;
-  height: 1rem;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.8;
-  stroke-linecap: round;
-}
-
-/* Au survol : la carte devient bleue et la monture se soulève */
-@media (hover: hover) and (pointer: fine) {
-  .gallery__btn--packshot:hover {
-    background: var(--color-bleu-clair);
-  }
-  .gallery__btn--packshot:hover .gallery__img {
-    transform: scale(1.1) rotate(-6deg);
-  }
-  .gallery__btn--photo:hover .gallery__img {
-    transform: scale(1.06);
-  }
-  .gallery__btn:hover .gallery__zoom {
-    opacity: 1;
-    transform: scale(1);
-  }
-}
-
-/* Même retour visuel au clavier */
-.gallery__btn--packshot:focus-visible {
-  background: var(--color-bleu-clair);
-}
-
-.gallery__btn:focus-visible .gallery__zoom {
-  opacity: 1;
-  transform: scale(1);
 }
 
 /* ---------- Visionneuse ---------- */
@@ -282,8 +176,7 @@ function onBackdrop(e: MouseEvent) {
 .viewer__img {
   max-width: 100%;
   max-height: calc(100dvh - 9rem);
-  /* Les packshots d'origine sont petits (425 px) : on les affiche au moins en 720 px */
-  width: min(100%, 720px);
+  width: min(100%, 720px); /* packshots d'origine en 425 px : agrandis */
   height: auto;
   object-fit: contain;
   border-radius: var(--radius-tile);
@@ -326,15 +219,9 @@ function onBackdrop(e: MouseEvent) {
   }
 }
 
-.viewer__nav svg,
-.viewer__close svg {
-  width: 1.4rem;
-  height: 1.4rem;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 2;
-  stroke-linecap: round;
-  stroke-linejoin: round;
+.viewer__nav,
+.viewer__close {
+  font-size: 1.4rem;
 }
 
 .viewer__nav {
