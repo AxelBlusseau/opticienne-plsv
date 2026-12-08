@@ -1,12 +1,12 @@
 <script setup lang="ts">
-/** Titre révélé mot par mot. Une espace avant « : ? ! ; » ne coupe pas. */
-const props = defineProps<{ text: string }>()
+/** Titre révélé mot par mot. Une espace avant « : ? ! ; » ne coupe pas. `accent` : mots en bleu. */
+const props = defineProps<{ text: string; accent?: string[] }>()
 const words = computed(() => props.text.split(/ (?![:?!;])/))
 </script>
 
 <template>
   <template v-for="(w, i) in words" :key="i">
-    <span class="word"><span class="word__in" :style="{ '--i': i }">{{ w }}</span></span>{{ ' ' }}
+    <span class="word"><span class="word__in" :class="accent?.includes(w) && 'word__in--accent'" :style="{ '--i': i }">{{ w }}</span></span>{{ ' ' }}
   </template>
 </template>
 
@@ -22,6 +22,10 @@ const words = computed(() => props.text.split(/ (?![:?!;])/))
 
 .word__in {
   display: inline-block;
+}
+
+.word__in--accent {
+  color: var(--color-bleu);
 }
 
 @media (prefers-reduced-motion: no-preference) {

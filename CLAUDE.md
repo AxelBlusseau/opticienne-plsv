@@ -31,7 +31,7 @@ Horaires : lundi fermé, mardi → samedi 9h00-12h30 / 14h00-19h00, dimanche fer
 
 | URL (conservée) | Contenu |
 |---|---|
-| `/` | Accueil : « Qualité et design… », 4 paragraphes, 4 blocs services, bloc Montures (« Notre magasin » retiré) |
+| `/` | Accueil : titre « Graver les mémoires pour longtemps ! » (raccourci à la demande d'Axel, « mémoires » en bleu), 4 paragraphes, 4 blocs services, bloc Montures (« Notre magasin » retiré) |
 | `/a-propos` | « Services » : centre d'examen visuel, service personnalisé, liste des produits (8 catégories) |
 | `/activite` | « Montures » : textes Homme / Femme / Enfants + mur de 22 marques |
 | `/homme`, `/femme`, `/enfants` | Texte d'intro + galerie (24 / 23 / 3 photos — galeries Homme et Femme limitées aux montures détourées, animables, à la demande d'Axel ; les 5 photos d'ambiance de chacune retirées) |

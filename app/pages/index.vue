@@ -91,7 +91,7 @@ const statement: Segment[] = [
     <!-- ---------- Hero ---------- -->
     <section class="hero page-x page-w">
       <div class="hero__text">
-        <h1 class="hero__title"><SplitWords text="Qualité et design : graver les mémoires pour longtemps" /></h1>
+        <h1 class="hero__title"><SplitWords :text="`Graver les mémoires pour longtemps !`" :accent="['mémoires']" /></h1>
         <p class="lead max-w-[46ch] load-in" style="--d: 650ms">
           Situé au cœur du Poiré sur Vie, dans le département de la Vendée, le magasin l'Opticien.e bénéficie d'un <strong>parking privé gratuit</strong> et
           vous accueille dans une boutique au <span class="hl">concept unique</span> du mardi au samedi.
@@ -265,7 +265,7 @@ const statement: Segment[] = [
 
 .hero__text {
   display: grid;
-  gap: clamp(1.5rem, 2.6vw, 2.25rem);
+  gap: clamp(1rem, 1.8vw, 1.5rem);
 }
 
 .hero__title {

@@ -411,7 +411,10 @@ function submit() {
   color: rgb(255 255 255 / 0.55);
 }
 
+/* Au-dessus des jours voisins : son contour animé déborde sur eux */
 .week__day--today {
+  position: relative;
+  z-index: 1;
   outline: 2.5px solid var(--color-corail);
   outline-offset: 3px;
 }

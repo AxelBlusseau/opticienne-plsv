@@ -9,7 +9,7 @@ usePageSeo({
 })
 
 // Les cartes les plus fournies en large
-const produits: { title: string; items: string[]; extra?: string[]; tone: 'panneau' | 'bleu' | 'pale' | 'noir'; shape: MuralShapeName; wide?: boolean }[] = [
+const produits: { title: string; items: string[]; extra?: string[]; tone: 'panneau' | 'bleu' | 'pale' | 'noir' | 'corail'; shape: MuralShapeName; wide?: boolean }[] = [
   { title: 'Services', items: ['Vente', 'Réparation', 'Dépannage'], tone: 'panneau', shape: 'half' },
   { title: 'Lunettes', items: ['Montures', 'Verres', 'Lunettes de vue', 'Solaires'], tone: 'bleu', shape: 'rainbow', wide: true },
   { title: 'Tous types de verres', items: ['Transitions', 'Solaires', 'Progressifs'], tone: 'pale', shape: 'dotted-ring' },
@@ -17,7 +17,7 @@ const produits: { title: string; items: string[]; extra?: string[]; tone: 'panne
   { title: 'Opticien lunetier', items: ['Hommes', 'Femmes', 'Enfants', 'Mixte', 'lentilles de contact'], tone: 'panneau', shape: 'u' },
   { title: 'Contactologie', items: ['lentilles de contact', "Produits d'entretien"], tone: 'pale', shape: 'disc' },
   { title: 'Lentilles', items: ['Adaptation', 'Réfraction'], tone: 'panneau', shape: 'dots', wide: true },
-  { title: 'Basse vision', items: ['Loupes grossissantes', 'Instruments de basse vision'], tone: 'bleu', shape: 'pill', wide: true },
+  { title: 'Basse vision', items: ['Loupes grossissantes', 'Instruments de basse vision'], tone: 'corail', shape: 'pill', wide: true },
 ]
 </script>
 
@@ -299,11 +299,6 @@ const produits: { title: string; items: string[]; extra?: string[]; tone: 'panne
   color: var(--color-noir);
 }
 
-/* Une seule touche corail */
-.produit:nth-child(7) .produit__shape {
-  color: var(--color-corail);
-}
-
 @media (hover: hover) and (pointer: fine) {
   .produit:hover {
     transform: translateY(-6px);
@@ -315,7 +310,8 @@ const produits: { title: string; items: string[]; extra?: string[]; tone: 'panne
     transform: translateY(-3px);
   }
   .tone-panneau:hover .produit__list li,
-  .tone-pale:hover .produit__list li {
+  .tone-pale:hover .produit__list li,
+  .tone-corail:hover .produit__list li {
     background: var(--color-bleu);
     color: var(--color-blanc);
   }
