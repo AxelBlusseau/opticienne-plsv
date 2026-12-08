@@ -130,10 +130,7 @@ const statement: Segment[] = [
 
     <!-- ---------- Services ---------- -->
     <section class="services page-x page-w" aria-labelledby="services-title">
-      <div class="services__head" data-reveal="up">
-        <h2 id="services-title" class="title-lg max-w-[18ch]">Découvrez les services que nos professionnels vous proposent</h2>
-        <NuxtLink to="/a-propos" class="btn btn-ligne">Découvrez nos Services</NuxtLink>
-      </div>
+      <h2 id="services-title" class="services__title title-lg max-w-[18ch]" data-reveal="up">Découvrez les services que nos professionnels vous proposent</h2>
       <ul class="services__grid" data-reveal="stagger">
         <li v-for="s in services" :key="s.title" class="service" :class="`tone-${s.tone}`">
           <MuralShape :shape="s.shape" :draw="s.shape === 'rainbow'" class="service__shape" />
@@ -143,6 +140,7 @@ const statement: Segment[] = [
           </ul>
         </li>
       </ul>
+      <NuxtLink to="/a-propos" class="services__cta btn btn-ligne" data-reveal="up">Découvrez nos Services</NuxtLink>
     </section>
 
     <!-- ---------- Présentation ---------- -->
@@ -400,17 +398,37 @@ const statement: Segment[] = [
 }
 
 /* ---------- Services ---------- */
+/* Mobile et tablette : titre, cartes, puis le bouton ; grand écran : bouton à droite du titre */
 .services {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: start;
+  row-gap: clamp(1.75rem, 4vw, 3rem);
   padding-block: clamp(2rem, 4vw, 3rem) clamp(4rem, 8vw, 7rem);
 }
 
-.services__head {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 1.5rem 3rem;
-  margin-bottom: clamp(2rem, 4vw, 3rem);
+.services__grid {
+  justify-self: stretch;
+}
+
+@media (min-width: 1100px) {
+  .services {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      'title cta'
+      'grid grid';
+    column-gap: 3rem;
+  }
+  .services__title {
+    grid-area: title;
+  }
+  .services__cta {
+    grid-area: cta;
+    align-self: end;
+  }
+  .services__grid {
+    grid-area: grid;
+  }
 }
 
 .services__grid {
@@ -531,18 +549,20 @@ const statement: Segment[] = [
   }
 }
 
+/* Réservé au grand écran (retour d'Axel : de trop sur mobile et tablette) */
 .intro__foot {
-  display: grid;
-  gap: clamp(1.5rem, 3vw, 2.5rem);
-  margin-top: clamp(2.5rem, 5vw, 4.5rem);
-  padding-top: clamp(2rem, 4vw, 3rem);
-  border-top: 1px solid var(--color-trait);
+  display: none;
 }
 
-@media (min-width: 900px) {
+@media (min-width: 1180px) {
   .intro__foot {
+    display: grid;
+    gap: clamp(1.5rem, 3vw, 2.5rem);
+    margin-top: clamp(2.5rem, 5vw, 4.5rem);
+    padding-top: clamp(2rem, 4vw, 3rem);
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     align-items: center;
+    border-top: 1px solid var(--color-trait);
   }
 }
 
