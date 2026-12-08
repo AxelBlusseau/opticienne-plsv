@@ -14,7 +14,7 @@ withDefaults(
   <section class="phero page-x page-w" :class="image && 'phero--media'">
     <div class="phero__text">
       <h1 class="phero__title"><SplitWords :text="title" /></h1>
-      <div v-if="$slots.default" class="phero__intro load-in" style="--d: 450ms">
+      <div v-if="$slots.default" class="phero__intro load-in" style="--d: 550ms">
         <slot />
       </div>
     </div>
@@ -51,8 +51,15 @@ withDefaults(
 
 .phero {
   display: grid;
-  gap: 2.5rem;
+  /* Colonne explicite : sinon WebKit dimensionne la rangée sur le titre à sa largeur minimale */
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(1.5rem, 4vw, 2.5rem);
   padding-block: clamp(1.5rem, 4vw, 3.5rem) clamp(3.5rem, 7vw, 6rem);
+}
+
+/* Sans photo, la section suivante commence tout de suite */
+.phero:not(.phero--media) {
+  padding-bottom: clamp(0.5rem, 2vw, 1.5rem);
 }
 
 @media (min-width: 1024px) {

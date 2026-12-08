@@ -631,6 +631,8 @@ function submit() {
 }
 
 .situer__mediateur {
+  justify-self: center;
+  width: 100%;
   max-width: 20rem;
 }
 </style>

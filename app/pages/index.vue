@@ -75,13 +75,13 @@ const services = [
   { title: 'Garanties', shape: 'rainbow', tone: 'corail', items: ['Monture', 'Adaptation', 'SAV', 'Tiers payant mutuelles'] },
 ] as const
 
-// Phrase avec deux montures glissées dans le texte (zoom : selon les marges de la photo)
-type Segment = { text: string } | { pill: { src: string; width: number; height: number; zoom: number } }
+// Phrase avec deux montures (détourées, fond transparent) glissées dans le texte
+type Segment = { text: string } | { pill: { src: string; width: number; height: number } }
 const statement: Segment[] = [
   { text: "Notre équipe d'opticiens vous accompagne dans le choix de vos lunettes de vue, de soleil," },
-  { pill: { src: '/images/montures/lunettes-de-soleil-noires.jpg', width: 1600, height: 900, zoom: 1.05 } },
+  { pill: { src: '/images/montures/bulle-solaires.webp', width: 600, height: 252 } },
   { text: 'de verres simple-foyers ou progressifs' },
-  { pill: { src: '/images/homme/markley.jpg', width: 425, height: 332, zoom: 1.55 } },
+  { pill: { src: '/images/montures/bulle-lunettes.webp', width: 316, height: 112 } },
   { text: 'et dans toutes vos démarches administratives.' },
 ]
 </script>
@@ -92,11 +92,11 @@ const statement: Segment[] = [
     <section class="hero page-x page-w">
       <div class="hero__text">
         <h1 class="hero__title"><SplitWords text="Qualité et design : graver les mémoires pour longtemps" /></h1>
-        <p class="lead max-w-[46ch] load-in" style="--d: 500ms">
+        <p class="lead max-w-[46ch] load-in" style="--d: 650ms">
           Situé au cœur du Poiré sur Vie, dans le département de la Vendée, le magasin l'Opticien.e bénéficie d'un <strong>parking privé gratuit</strong> et
           vous accueille dans une boutique au <span class="hl">concept unique</span> du mardi au samedi.
         </p>
-        <div class="flex flex-wrap items-center gap-x-6 gap-y-3 load-in" style="--d: 620ms">
+        <div class="flex flex-wrap items-center gap-x-6 gap-y-3 load-in" style="--d: 750ms">
           <NuxtLink to="/contact" class="btn btn-noir">Prendre rendez-vous</NuxtLink>
           <a :href="shop.phoneHref" class="btn-rond">
             <span class="rond"><AppIcon name="arrow" /></span>
@@ -149,7 +149,7 @@ const statement: Segment[] = [
     <section class="intro page-x page-w" aria-label="Présentation du magasin">
       <p class="statement" data-reveal="up">
         <template v-for="(seg, si) in statement" :key="si">
-          <span v-if="'pill' in seg" class="pill" :style="{ '--zoom': seg.pill.zoom }" aria-hidden="true">
+          <span v-if="'pill' in seg" class="pill" aria-hidden="true">
             <span class="pill__in">
               <NuxtImg
                 format="webp"
@@ -258,6 +258,7 @@ const statement: Segment[] = [
 /* ---------- Hero ---------- */
 .hero {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 3rem;
   padding-block: clamp(1.5rem, 4vw, 3.5rem) clamp(3.5rem, 7vw, 6rem);
 }
@@ -504,10 +505,8 @@ const statement: Segment[] = [
   display: block;
   width: 100%;
   height: 100%;
+  padding: 0.1em 0.3em;
   object-fit: contain;
-  scale: var(--zoom, 1);
-  mix-blend-mode: multiply;
-  filter: brightness(1.04) contrast(1.06);
 }
 
 @media (prefers-reduced-motion: no-preference) {

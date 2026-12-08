@@ -91,16 +91,16 @@
     visibility: hidden;
   }
 
+  /* Fondu seul : un glissement ferait sauter le texte sous le titre en cours d'animation */
   .load-in {
-    animation: load-up 800ms var(--ease-out) both;
+    animation: fade-in 700ms ease-out both;
     animation-delay: var(--d, 0ms);
   }
 }
 
-@keyframes load-up {
+@keyframes fade-in {
   from {
     opacity: 0;
-    transform: translateY(18px);
   }
 }
 

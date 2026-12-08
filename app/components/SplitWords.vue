@@ -26,8 +26,8 @@ const words = computed(() => props.text.split(/ (?![:?!;])/))
 
 @media (prefers-reduced-motion: no-preference) {
   .word__in {
-    animation: word-up 900ms var(--ease-out) both;
-    animation-delay: calc(70ms + var(--i) * 55ms);
+    animation: word-up 750ms var(--ease-out) both;
+    animation-delay: calc(50ms + var(--i) * 40ms);
   }
 }
 
